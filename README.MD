@@ -264,7 +264,7 @@ Run backend tests from the backend project root:
 
 ```bash
 dotnet test
-```bash
+```
 
 ## How to Run
 
@@ -291,7 +291,7 @@ From the **repository root**:
 docker compose build
 
 docker compose up -d
-```bash
+```
 
 
 
