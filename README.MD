@@ -1,20 +1,20 @@
-\# Task Management System
+# Task Management System
 
 
 
-This repository contains a \*\*Task Management application\*\* composed of three parts:
+This repository contains a **Task Management application** composed of three parts:
 
 
 
-1\. \*\*Backend API\*\* — ASP.NET Core Web API  
+1. **Backend API** — ASP.NET Core Web API  
 
-2\. \*\*Frontend UI\*\* — React + TypeScript (Vite)  
+2. **Frontend UI** — React + TypeScript (Vite)  
 
-3\. \*\*Database\*\* — SQL Server 2022 (Docker)
+3. **Database** — SQL Server 2022 (Docker)
 
 
 
-The repository already includes a \*\*root-level `docker-compose.yml`\*\* that can be used to build and run the full application stack (\*\*DB + Backend + Frontend\*\*) together.
+The repository already includes a **root-level `docker-compose.yml`** that can be used to build and run the full application stack (**DB + Backend + Frontend**) together.
 
 
 
@@ -22,31 +22,31 @@ The repository already includes a \*\*root-level `docker-compose.yml`\*\* that c
 
 
 
-\## Table of Contents
+## Table of Contents
 
 
 
-\- Architecture Overview
+- Architecture Overview
 
-\- Projects
+- Projects
 
 &nbsp; - Backend API
 
 &nbsp; - Frontend UI
 
-\- Main Features
+- Main Features
 
-\- Technology Stack
+- Technology Stack
 
-\- Unit Testing
+- Unit Testing
 
-\- How to Run
+- How to Run
 
 &nbsp; - Run Everything with Docker Compose (Recommended)
 
 &nbsp; - Run Locally (Without Docker)
 
-\- Troubleshooting
+- Troubleshooting
 
 
 
@@ -54,7 +54,7 @@ The repository already includes a \*\*root-level `docker-compose.yml`\*\* that c
 
 
 
-\## Architecture Overview
+## Architecture Overview
 
 
 
@@ -62,11 +62,11 @@ The system follows a simple client–server architecture:
 
 
 
-\- The \*\*Frontend UI\*\* communicates with the \*\*Backend API\*\* via HTTP REST endpoints (`/api/\*`)
+- The **Frontend UI** communicates with the **Backend API** via HTTP REST endpoints (`/api/*`)
 
-\- The \*\*Backend API\*\* enforces business rules, performs validation, and handles persistence
+- The **Backend API** enforces business rules, performs validation, and handles persistence
 
-\- The \*\*Database\*\* stores tasks and related state
+- The **Database** stores tasks and related state
 
 
 
@@ -74,43 +74,43 @@ The system follows a simple client–server architecture:
 
 
 
-\### Backend API
+### Backend API
 
 
 
-\#### Main Goals
+#### Main Goals
 
 
 
-\- Provide a clean and maintainable REST API for tasks
+- Provide a clean and maintainable REST API for tasks
 
-\- Enforce \*\*status transition rules\*\*
+- Enforce **status transition rules**
 
-\- Perform \*\*server-side\*\* search, filtering, ordering, and pagination
+- Perform **server-side** search, filtering, ordering, and pagination
 
-\- Return pagination metadata so the client does not compute it
-
-
-
-\#### Main Functionalities
+- Return pagination metadata so the client does not compute it
 
 
 
-\- Create, update, and delete tasks
-
-\- Update task status using business rules
-
-\- Search by text (title/description)
-
-\- Filter by multiple statuses
-
-\- Apply multiple orderings (priority matters, ASC/DESC per field)
-
-\- Provide paginated search results with metadata (`totalPages`, `hasNext`, etc.)
+#### Main Functionalities
 
 
 
-\#### Status Business Rules
+- Create, update, and delete tasks
+
+- Update task status using business rules
+
+- Search by text (title/description)
+
+- Filter by multiple statuses
+
+- Apply multiple orderings (priority matters, ASC/DESC per field)
+
+- Provide paginated search results with metadata (`totalPages`, `hasNext`, etc.)
+
+
+
+#### Status Business Rules
 
 
 
@@ -118,13 +118,13 @@ Allowed transitions:
 
 
 
-\- `NotStarted → InProgress | Cancelled`
+- `NotStarted → InProgress | Cancelled`
 
-\- `InProgress → Completed | Cancelled`
+- `InProgress → Completed | Cancelled`
 
-\- `Completed → (no transitions)`
+- `Completed → (no transitions)`
 
-\- `Cancelled → (no transitions)`
+- `Cancelled → (no transitions)`
 
 
 
@@ -136,41 +136,41 @@ Invalid transitions should return a clear validation error.
 
 
 
-\### Frontend UI
+### Frontend UI
 
 
 
-\#### Main Goals
+#### Main Goals
 
 
 
-\- Provide a clean, responsive UI for task management
+- Provide a clean, responsive UI for task management
 
-\- Keep all data operations \*\*backend-driven\*\*
+- Keep all data operations **backend-driven**
 
-\- Offer predictable UX for large datasets (search/filter/order/pagination)
+- Offer predictable UX for large datasets (search/filter/order/pagination)
 
-\- Maintain consistent styling (single CSS file, no inline styles)
-
-
-
-\#### Main Functionalities
+- Maintain consistent styling (single CSS file, no inline styles)
 
 
 
-\- Create and edit tasks
+#### Main Functionalities
 
-\- Change status (only valid transitions are selectable)
 
-\- Debounced search input (triggers server-side search)
 
-\- Multi-select status filtering (server-side)
+- Create and edit tasks
 
-\- Multi-ordering with priority (server-side)
+- Change status (only valid transitions are selectable)
 
-\- Backend-driven pagination using returned metadata
+- Debounced search input (triggers server-side search)
 
-\- Centralized styling in `App.css`
+- Multi-select status filtering (server-side)
+
+- Multi-ordering with priority (server-side)
+
+- Backend-driven pagination using returned metadata
+
+- Centralized styling in `App.css`
 
 
 
@@ -178,19 +178,19 @@ Invalid transitions should return a clear validation error.
 
 
 
-\## Main Features
+## Main Features
 
 
 
-\- \*\*CRUD\*\*: create, edit (title/description), delete
+- **CRUD**: create, edit (title/description), delete
 
-\- \*\*Status management\*\* with strict transition rules
+- **Status management** with strict transition rules
 
-\- \*\*Server-side search\*\* by title/description
+- **Server-side search** by title/description
 
-\- \*\*Multi-status filtering\*\* (select multiple statuses)
+- **Multi-status filtering** (select multiple statuses)
 
-\- \*\*Multi-ordering\*\*:
+- **Multi-ordering**:
 
 &nbsp; - choose multiple ordering fields
 
@@ -198,7 +198,7 @@ Invalid transitions should return a clear validation error.
 
 &nbsp; - priority is the order you select them
 
-\- \*\*Pagination\*\*:
+- **Pagination**:
 
 &nbsp; - backend returns: `items`, `total`, `page`, `pageSize`, `totalPages`, `hasPrevious`, `hasNext`
 
@@ -210,39 +210,39 @@ Invalid transitions should return a clear validation error.
 
 
 
-\## Technology Stack
+## Technology Stack
 
 
 
-\### Backend
+### Backend
 
 
 
-\- .NET 8+ / ASP.NET Core Web API
+- .NET 8+ / ASP.NET Core Web API
 
-\- SQL Server 2022
+- SQL Server 2022
 
-\- Docker / Docker Compose
+- Docker / Docker Compose
 
-\- Unit testing: xUnit (and optional FluentAssertions)
-
-
-
-\### Frontend
+- Unit testing: xUnit (and optional FluentAssertions)
 
 
 
-\- React 18
+### Frontend
 
-\- TypeScript
 
-\- Vite
 
-\- Axios
+- React 18
 
-\- React Context for state management
+- TypeScript
 
-\- CSS: single global `App.css`
+- Vite
+
+- Axios
+
+- React Context for state management
+
+- CSS: single global `App.css`
 
 
 
@@ -250,11 +250,11 @@ Invalid transitions should return a clear validation error.
 
 
 
-\## Unit Testing
+## Unit Testing
 
 
 
-\### Backend Tests
+### Backend Tests
 
 
 
@@ -268,11 +268,11 @@ dotnet test
 
 
 
-\## How to Run
+## How to Run
 
 
 
-This repository already includes a \*\*root-level `docker-compose.yml`\*\* that can build and run the full stack (\*\*DB + Backend + Frontend\*\*).
+This repository already includes a **root-level `docker-compose.yml`** that can build and run the full stack (**DB + Backend + Frontend**).
 
 
 
@@ -280,11 +280,11 @@ This repository already includes a \*\*root-level `docker-compose.yml`\*\* that 
 
 
 
-\### Run Everything with Docker Compose
+### Run Everything with Docker Compose
 
 
 
-From the \*\*repository root\*\*:
+From the **repository root**:
 
 
 
