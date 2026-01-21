@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36202.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.API", "TaskManagement.API\TaskManagement.API.csproj", "{7B9E4184-7DD1-4586-B979-9CEE70EA5BEE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.Domain", "TaskManagement.Domain\TaskManagement.Domain.csproj", "{3FA40C9B-DBE9-4AE4-B7B5-4D7D9F65A1A6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.Infrastructure", "TaskManagement.Infrastructure\TaskManagement.Infrastructure.csproj", "{C3613B38-E303-44E8-B562-6CACE7A8F7C1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.API.Tests", "TaskManagement.API.Tests\TaskManagement.API.Tests.csproj", "{DCEBE55E-B727-485A-8C92-29AD01F6512D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.Domain.Tests", "TaskManagement.Domain.Tests\TaskManagement.Domain.Tests.csproj", "{FA275CA0-3170-42D1-A01F-BBF433F756E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManagement.Infrastructure.Tests", "TaskManagement.Infrastructure.Tests\TaskManagement.Infrastructure.Tests.csproj", "{78DE566C-3B2C-4956-B264-FCE457310947}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7B9E4184-7DD1-4586-B979-9CEE70EA5BEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B9E4184-7DD1-4586-B979-9CEE70EA5BEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B9E4184-7DD1-4586-B979-9CEE70EA5BEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B9E4184-7DD1-4586-B979-9CEE70EA5BEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3FA40C9B-DBE9-4AE4-B7B5-4D7D9F65A1A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FA40C9B-DBE9-4AE4-B7B5-4D7D9F65A1A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FA40C9B-DBE9-4AE4-B7B5-4D7D9F65A1A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FA40C9B-DBE9-4AE4-B7B5-4D7D9F65A1A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3613B38-E303-44E8-B562-6CACE7A8F7C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3613B38-E303-44E8-B562-6CACE7A8F7C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3613B38-E303-44E8-B562-6CACE7A8F7C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3613B38-E303-44E8-B562-6CACE7A8F7C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCEBE55E-B727-485A-8C92-29AD01F6512D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCEBE55E-B727-485A-8C92-29AD01F6512D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCEBE55E-B727-485A-8C92-29AD01F6512D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCEBE55E-B727-485A-8C92-29AD01F6512D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA275CA0-3170-42D1-A01F-BBF433F756E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA275CA0-3170-42D1-A01F-BBF433F756E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA275CA0-3170-42D1-A01F-BBF433F756E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA275CA0-3170-42D1-A01F-BBF433F756E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78DE566C-3B2C-4956-B264-FCE457310947}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78DE566C-3B2C-4956-B264-FCE457310947}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78DE566C-3B2C-4956-B264-FCE457310947}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78DE566C-3B2C-4956-B264-FCE457310947}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DCEBE55E-B727-485A-8C92-29AD01F6512D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{FA275CA0-3170-42D1-A01F-BBF433F756E0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{78DE566C-3B2C-4956-B264-FCE457310947} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9A810668-3200-4A72-AB16-D207FBEF1137}
+	EndGlobalSection
+EndGlobal

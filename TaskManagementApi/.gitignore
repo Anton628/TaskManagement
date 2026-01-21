@@ -1,0 +1,123 @@
+
+## =========================
+## OS / Editor files
+## =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+## =========================
+## Build results
+## =========================
+bin/
+obj/
+[Bb]uild/
+[Bb]uild[Ll]og.*
+
+## =========================
+## Visual Studio / Rider / VS Code
+## =========================
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## =========================
+## .NET Core
+## =========================
+# Runtime files
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# Generated runtime config
+*.runtimeconfig.json
+*.deps.json
+
+## =========================
+## Test results
+## =========================
+TestResults/
+coverage*/
+*.coverage
+*.coveragexml
+
+## =========================
+## NuGet
+## =========================
+# Packages restored via NuGet
+packages/
+# But keep NuGet configuration
+!NuGet.config
+
+## =========================
+## Publish artifacts
+## =========================
+publish/
+out/
+app.publish/
+
+## =========================
+## Logs
+## =========================
+logs/
+*.log
+
+## =========================
+## User secrets (local dev only)
+## =========================
+secrets.json
+*.Development.json
+
+## =========================
+## Azure / Cloud
+## =========================
+.azure/
+.azure-pipelines/
+*.publishsettings
+
+## =========================
+## Entity Framework
+## =========================
+Migrations/*.Designer.cs
+Migrations/*.Snapshot.cs
+!Migrations/*.cs
+
+## =========================
+## BenchmarkDotNet
+## =========================
+BenchmarkDotNet.Artifacts/
+
+## =========================
+## dotCover / ReSharper
+## =========================
+_ReSharper*/
+*.DotSettings.user
+.dotCover/
+
+## =========================
+## Docker
+## =========================
+docker-compose.override.yml
+**/docker-compose.override.yml
+
+## =========================
+## Package output
+## =========================
+*.nupkg
+*.snupkg
+
+## =========================
+## Secrets & Environment
+## =========================
+.env
+.env.*

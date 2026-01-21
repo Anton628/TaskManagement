@@ -1,0 +1,67 @@
+
+version: "3.9"
+
+services:
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: taskmanagement-db
+    ports:
+      - "1433:1433"
+    environment:
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa", "-P", "YourStrong!Passw0rd", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - taskmanagement-net
+
+  backend:
+    build:
+      context: ./TaskManagementApi
+      dockerfile: TaskManagement.API/Dockerfile
+    container_name: taskmanagement-api
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+      ConnectionStrings__TaskConnection: >
+        Server=db,1433;
+        Database=TaskManagementDb;
+        User Id=sa;
+        Password=YourStrong!Passw0rd;
+        TrustServerCertificate=True;
+    networks:
+      - taskmanagement-net
+
+  frontend:
+    build:
+      context: ./TaskManagementUi
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8080/api
+    container_name: taskmanagement-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - taskmanagement-net
+
+volumes:
+  sqlserver_data:
+
+networks:
+  taskmanagement-net:
+    driver: bridge
